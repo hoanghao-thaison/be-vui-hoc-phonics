@@ -285,6 +285,21 @@ h2{margin:14px 0 8px;font-size:18px}
 .onum{position:absolute;top:8px;left:8px;background:#2FBF71;color:#fff;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:20px}
 @media (max-width:520px){.shelf{grid-template-columns:1fr 1fr}.stxt{font-size:24px}.vocab{grid-template-columns:1fr 1fr 1fr}.vc span{font-size:36px}.vc b{font-size:18px}.stg{font-size:17px}.stg:nth-child(odd){margin-right:24px}.stg:nth-child(even){margin-left:24px}.ocard .ocap{font-size:12px}}
 
+.bbcab{background:linear-gradient(135deg,#FFF3BF,#FFE066);border-radius:20px;padding:8px 14px;margin-bottom:10px;font-size:17px;font-weight:700;box-shadow:0 4px 0 #f1d36b}
+.bbcab b{margin-left:10px;font-size:20px}.bbcab small{display:block;font-size:13px;font-weight:600;opacity:.75}
+.bbk .cup{position:absolute;bottom:4px;right:4px;font-size:26px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
+.tw.ok{color:#2b8a3e;background:#d3f9d8}.tw.miss{color:#e03131;background:#ffe3e3}
+.alst{font-size:40px;letter-spacing:4px;margin:4px 0}.alst.pop{animation:pulse .5s}
+.almsg{font-size:17px;font-weight:700;min-height:24px;margin-bottom:8px}
+.almic{background:linear-gradient(135deg,#E64980,#F06595);font-size:20px;padding:10px 20px}
+.almic.on{animation:pulse 1s infinite}
+.alpar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin-top:10px;font-size:14px;font-weight:700;opacity:.9}
+.alpar .btn{background:#fff;color:var(--ink);box-shadow:0 3px 0 var(--line);font-size:15px;padding:4px 10px;border:2px solid var(--line)}
+
+.scn text.red{filter:hue-rotate(150deg) saturate(1.6)}
+.swl{margin-top:10px;font-size:15px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+.swc{background:#E7F5FF;color:#1864AB;font-size:17px;padding:3px 10px;box-shadow:0 3px 0 #a5d8ff}
+.realtag{display:inline-block;background:#2FBF71;color:#fff;border-radius:99px;padding:0 8px;font-size:12px;margin-left:4px}
 </style>
 </head>
 <body>
@@ -1002,6 +1017,7 @@ function finish(s,sub){
  {const nx=ITEMS.filter(x=>x.c&&!k.inv.includes(x.id)).sort((a,b)=>a.c-b.c)[0];if(nx&&coins(k)>=nx.c&&pass)badge=(badge?badge+' ':'')+'🎁 Bé đủ điểm đổi quà rồi! Vào mục Đổi quà nhé.';}
  if(pass&&lv.game==='boss'&&!lv.bb)badge='👾 Bé đã hạ Boss Unit '+(UNITS[lv.us[0]]?UNITS[lv.us[0]].u:'')+'! '+badge;
  if(extra)badge=(badge?badge+' ':'')+extra;
+ if(lv.bb&&lv.game==='aloud'){const re=$('#rEmoji .re');if(re)re.textContent=BBCUP[L.cup||0][0];}
  $('#rBadge').textContent=badge;$('#rBadge').classList.toggle('hidden',!badge);
  const R=$('#rBtns');R.innerHTML='';
  const add=(txt,col,fn)=>{const b=mkOpt('',txt);b.style.background=col;b.onclick=fn;R.appendChild(b);};
@@ -1392,28 +1408,32 @@ function renderReport(){
 const BBK={sa:['a','🍎 a ngắn · cat'],se:['e','🥚 e ngắn · bed'],si:['i','🐷 i ngắn · pig'],so:['o','🐕 o ngắn · dog'],su:['u','☀️ u ngắn · sun'],
  la:['a','🎂 a dài · cake'],le:['e','🐝 e dài · bee'],li:['i','🪁 i dài · kite'],lo:['o','🚤 o dài · boat'],lu:['u','🌙 u dài · moon']};
 const BBOOKS=[
- {n:1,t:'Batter Up!',vi:'Đánh bóng nào!',snd:'short a',key:'sa',vs:'si',col:'#E03131',cover:'park',
-  sum:'Anh Gấu chơi bóng chày, lúc đầu đánh trượt, bố chỉ cách cầm gậy, rồi anh đánh thật xa và chạy về đích.',
-  words:'bat:🏏:cây gậy:sa,cap:🧢:mũ lưỡi trai:sa,glad:😊:vui:sa,sad:😢:buồn:sa,cat:🐱:con mèo:sa,hand:✋:bàn tay:sa,fast:💨:nhanh:sa,ran:🏃:đã chạy:sa,clap:👏:vỗ tay:sa,bag:👜:cái túi:sa',
-  pages:[['park','B150,190,70 🏏200,170,46 🧢300,190,50','Brother has a bat and a cap.','Anh Gấu có cây gậy và cái mũ.','bat'],
-   ['park','S140,190,70 ⚾205,160,34 😊280,120,40','Sister has the ball. She is glad.','Em Gái cầm quả bóng. Em rất vui.','glad'],
-   ['park','B160,190,70 ⚾260,110,30 💨230,120,30 😢300,180,40','Swing! He can not hit it. Brother is sad.','Vụt! Anh đánh trượt rồi. Anh buồn quá.','sad'],
-   ['park','🐱200,200,70 👜270,215,40','Look! A cat sat on the bag!','Nhìn kìa! Một con mèo ngồi lên túi!','cat'],
-   ['park','P140,180,90 B250,195,66 ✋210,150,36','Papa says, "Hold the bat in your hands."','Bố bảo: "Con cầm gậy bằng hai tay nhé."','hands'],
-   ['park','B140,195,70 ⚾300,70,34 💨260,90,40 💥200,150,40','Smack! The ball goes fast!','Bốp! Quả bóng bay thật nhanh!','fast'],
-   ['park','B200,190,70 🏃270,190,46 💨130,190,36','Brother ran and ran!','Anh chạy và chạy mãi!','ran'],
-   ['park','M90,180,74 P310,175,84 B200,195,66 👏140,120,40 👏260,120,40','The fans clap. Brother is glad!','Mọi người vỗ tay. Anh vui lắm!','clap']]},
- {n:2,t:"Let's Sell It",vi:'Bán đồ cũ thôi!',snd:'short e',key:'se',vs:'sa',col:'#F08C00',cover:'yard',
-  sum:'Nhà Gấu dọn đồ cũ ra sân bán. Bán hết sạch, nhưng cuối cùng Bố lại mua về một cái giường đỏ.',
-  words:'sell:🏷️:bán:se,bed:🛏️:cái giường:se,bell:🔔:cái chuông:se,sled:🛷:xe trượt tuyết:se,tent:⛺:cái lều:se,vest:🦺:áo gi-lê:se,ten:🔟:số mười:se,red:🔴:màu đỏ:se,yes:✅:vâng / đúng:se,egg:🥚:quả trứng:se,help:🆘:giúp đỡ:se',
-  pages:[['yard','M120,190,80 P280,185,86 📦200,215,40 🏷️200,160,34',"We have lots of old things. Let's sell them!",'Nhà mình nhiều đồ cũ quá. Mình bán đi!','sell'],
-   ['yard','B150,190,70 🛷260,210,60','Brother gets a red sled.','Anh lấy ra một cái xe trượt tuyết màu đỏ.','sled'],
-   ['yard','S150,190,70 🔔250,160,50 🎵300,110,30','Sister gets a bell. Ring, ring!','Em Gái lấy cái chuông. Reng reng!','bell'],
-   ['yard','M110,185,80 🛏️260,200,80','Mama sells an old bed.','Mẹ bán một cái giường cũ.','bed'],
-   ['yard','P120,185,86 ⛺270,190,90','Papa sets up a big tent.','Bố dựng một cái lều to.','tent'],
-   ['yard','🧔130,180,80 🦺230,190,56 🔟310,150,40','A man gets the vest for ten cents.','Một chú mua cái áo gi-lê giá mười xu.','vest'],
-   ['yard','M90,185,76 P310,180,84 B170,200,60 S240,200,60 ✅200,110,40','Yes! We sold it all!','Yeah! Nhà mình bán hết rồi!','Yes'],
-   ['yard','P150,180,86 🛏️270,200,80 😱60,120,36','Then Papa gets a big red bed. Oh, no!','Rồi Bố lại mua về một cái giường đỏ to. Ôi không!','red']]},
+ {n:1,t:'Batter Up!',vi:'Đánh bóng nào!',snd:'short a',key:'sa',vs:'si',col:'#E03131',cover:'park',real:true,
+  sum:'Anh Gấu và Em Gái làm huấn luyện viên, dạy các bạn gấu nhỏ cầm gậy và đánh bóng. Matt đội mũ đỏ đánh hỏng, Pam đánh trúng rồi chạy thật nhanh. Sam đội mũ xanh chạm vào Pam rồi chạy, thế là cả đội đuổi nhau chơi trò đuổi bắt. Anh Gấu bực mình vì không đúng kế hoạch!',
+  sight:'a,blue,how,little,showed,the,to,was',fun:'Brother,played,Sister',
+  words:'bat:🏏:cây gậy:sa,hat:🧢:cái mũ:sa,fast:💨:nhanh:sa,ran:🏃:đã chạy:sa,tag:👉:trò đuổi bắt:sa,mad:😠:tức giận:sa,bad:👎:tệ / hỏng:sa,whack:💥:đánh mạnh:sa,plan:📋:kế hoạch:sa,after:➡️:theo sau:sa',
+  pages:[['park','B90,185,70 S170,185,70 R245,205,42 C300,205,42 Q355,205,42','Brother and Sister had a team of little cubs.','Anh Gấu và Em Gái có một đội gấu con nhỏ xíu.','had'],
+   ['park','B130,185,74 🏏195,160,46 R260,205,44 C320,205,44','Brother helped the cubs hold the bat.','Anh Gấu chỉ các bạn nhỏ cách cầm gậy.','bat'],
+   ['park','S130,185,74 🏏190,165,40 ⚾250,140,30 💥230,150,46 Q320,205,44','Sister helped them whack the ball.','Em Gái chỉ các bạn cách đánh mạnh vào quả bóng.','whack'],
+   ['park','R200,195,66 ⚾200,150,26 🏏250,180,40 B90,195,52','Next up at bat was Matt in a red hat.','Tới lượt Matt đội mũ đỏ cầm gậy.','hat'],
+   ['park','R190,195,66 ⚾280,228,24 👎110,140,36 😬260,140,32','Oops! Matt\'s hit was bad.','Ối! Matt đánh hỏng rồi.','bad'],
+   ['park','Q150,195,62 ⚾310,70,30 💥250,100,36 💨210,185,36','Then Pam whacked the ball and ran fast!','Rồi Pam đánh trúng bóng và chạy thật nhanh!','fast'],
+   ['park','C170,195,62 Q260,195,56 👉215,165,30 💨110,195,30','Sam had a blue hat. He tagged Pam and ran off!','Sam đội mũ xanh. Bạn ấy chạm vào Pam rồi chạy mất!','tagged'],
+   ['park','Q80,200,48 C160,200,48 Q240,200,48 R320,200,48 💨120,215,22 💨200,215,22 💨280,215,22','Pam ran after Sam, and Sam ran after Jan.','Pam đuổi theo Sam, Sam lại đuổi theo Jan.','after'],
+   ['park','R70,200,42 C130,215,42 Q190,195,42 C250,215,42 R310,200,42 Q360,215,42 🎉200,90,40','Soon all the cubs played tag!','Thế là cả đội chơi trò đuổi bắt!','tag'],
+   ['park','B200,185,84 😠280,115,40 💢120,115,32 R330,215,36 C70,215,36','Brother was mad. Tag was not the plan!','Anh Gấu bực lắm. Chơi đuổi bắt đâu phải kế hoạch!','plan']]},
+ {n:2,t:"Let's Sell It",vi:'Bán đồ cũ thôi!',snd:'short e',key:'se',vs:'sa',col:'#F08C00',cover:'home',real:true,
+  sum:'Nhà bừa bộn quá, cả nhà giúp Mẹ dọn dẹp. Mẹ rủ mở hội bán đồ cũ trước sân: bán chú gấu bông cũ, cần câu bị cong, cái gối dính vết mực đỏ... Nhưng ai cũng thấy buồn khi phải bán đồ của mình, nên cuối cùng hôm nay không bán nữa!',
+  sight:'a,have,is,it,our,the,we',fun:'clean,home,Mama,teddy bear',
+  words:'sell:🏷️:bán:se,selling:💰:đang bán:se,help:🤝:giúp đỡ:se,mess:🌪️:bừa bộn:se,bent:↪️:bị cong:se,well:👍:tốt / khỏe:se,pen:🖊️:cây bút:se,red:🔴:màu đỏ:se,felt:💗:cảm thấy:se,teddy:🧸:gấu bông:se',
+  pages:[['home','M100,185,76 P190,180,82 B270,205,52 S335,205,52 🌪️300,80,44 📦60,225,36','What a mess in our home!','Nhà mình bừa bộn quá!','mess'],
+   ['home','M110,185,76 P200,180,80 🧹240,190,46 B290,210,50 S345,210,50 🫧300,140,28','Papa and the cubs help Mama clean up.','Bố và hai anh em giúp Mẹ dọn nhà.','help'],
+   ['home','M120,185,82 🏷️220,120,40 B270,205,54 S335,205,54 💡120,100,30','Mama said, "We can sell the old stuff in a yard sale!"','Mẹ bảo: "Mình bán đồ cũ ở hội chợ trước sân nhé!"','sell'],
+   ['home','M140,185,84 🧸250,190,60 🩹262,168,22','The old teddy bear did not look well.','Chú gấu bông cũ trông không được khỏe.','well'],
+   ['home','M130,185,84 🎣240,160,64 ↪️300,110,30','The fishing pole was bent, but it still worked.','Cái cần câu bị cong, nhưng vẫn dùng được.','bent'],
+   ['home','S140,195,70 🟪250,180,64 🔴250,180,16 🖊️310,140,30','The pillow had a red spot from a pen.','Cái gối có một vết mực đỏ từ cây bút.','pen'],
+   ['yard','M90,185,72 P170,180,78 B250,205,52 S320,205,52 😢210,110,36 📦360,225,30','But we felt sad selling our things.','Nhưng ai cũng thấy buồn khi bán đồ của mình.','felt'],
+   ['yard','🚫200,120,56 🏷️200,120,30 M110,190,66 B270,205,50 S330,205,50 😊200,215,30','No yard sale after all! We did not sell a thing.','Thế là không bán nữa! Nhà mình giữ lại hết.','sell']]},
  {n:3,t:'The Chipmunk',vi:'Chú sóc chuột',snd:'short i',key:'si',vs:'se',col:'#2B8A3E',cover:'woods',
   sum:'Hai anh em gặp một chú sóc chuột nhanh nhẹn trên đồi, chơi cùng nó rồi chào tạm biệt.',
   words:'chipmunk:🐿️:con sóc chuột:si,hill:⛰️:ngọn đồi:si,hid:🙈:đã trốn:si,dig:⛏️:đào:si,six:6️⃣:số sáu:si,sit:🪑:ngồi:si,milk:🥛:sữa:si,kids:🧒:bọn trẻ:si,quick:⚡:nhanh nhẹn:si,fish:🐟:con cá:si',
@@ -1533,7 +1553,9 @@ const BBU=BBOOKS.map((b,i)=>{
   let x=lw.indexOf(v);if(x<0)x=lw.indexOf(v==='u'?'o':'y');if(x<0)x=0;o.t=[x,1];return o;});
  b.u=u;return u;});
 BBU.forEach(u=>u.words.forEach(o=>{const k=o.w.toLowerCase();if(!WORDIDX[k])WORDIDX[k]=o;}));
-const BBST=[['📖','Đọc truyện tranh','read'],['👂','Trò chơi từ mới','listen'],['🃏','Lật thẻ','memory'],['🧺','Phân loại âm','sort'],['📝','Điền vào truyện','story'],['👾','Đánh boss truyện','boss']];
+const BBST=[['📖','Đọc truyện tranh','read'],['👂','Trò chơi từ mới','listen'],['🃏','Lật thẻ','memory'],['🧺','Phân loại âm','sort'],['📝','Điền vào truyện','story'],['👾','Đánh boss truyện','boss'],['🎤','Bé đọc truyện · nhận cúp','aloud']];
+const BBCUP=[['🎖️','Huy hiệu cố gắng',0],['🥉','Cúp đồng',30],['🥈','Cúp bạc',60],['🏆','Cúp vàng',100]];
+const bbCupOf=k=>(k.bbcup=k.bbcup||{});
 function bbRec(k,n){k.bb=k.bb||{};return k.bb[n]=k.bb[n]||[];}
 function bbLv(i,s){const b=BBOOKS[i];return {bb:true,b:i,st:s,game:BBST[s][2],pool:b.u.words,us:[],hard:s>=2,book:b.u.book,col:b.col,label:'Cuốn '+b.n+' · '+b.t,n:0};}
 const bbHL=o=>{const [a,t,c]=parts(o);return esc(a)+'<u class="hlv">'+esc(t)+'</u>'+esc(c);};
@@ -1562,12 +1584,12 @@ const BBBG={
  nightout:'<rect width="400" height="260" fill="#1b1f5e"/><rect y="182" width="400" height="78" fill="#2b8a3e"/>'+bbStars([[40,30],[130,80],[220,30],[260,100],[380,120],[30,140],[180,140]]),
  beach:BBSKY+BBSUN+bbCloud(90,50)+'<rect y="128" width="400" height="60" fill="#339af0"/><path d="M0 140 q25 -6 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/><path d="M0 182 Q50 170 100 182 T200 182 T300 182 T400 182 V260 H0Z" fill="#ffe066"/>'
 };
-const BBCH={P:[['🐻',0,0,1],['🎩',0,-.56,.46]],M:[['🐻',0,0,1],['👒',0,-.52,.52]],B:[['🐻',0,0,1],['🧢',0,-.5,.42]],S:[['🐻',0,0,1],['🎀',.26,-.46,.32]],G:[['🐻',0,0,1],['👓',0,-.06,.42]]};
+const BBCH={R:[['🐻',0,0,1],['🧢',0,-.5,.42,'red']],C:[['🐻',0,0,1],['🧢',0,-.5,.42]],Q:[['🐻',0,0,1],['🧢',0,-.5,.42,'red'],['🎀',.3,-.62,.28]],P:[['🐻',0,0,1],['🎩',0,-.56,.46]],M:[['🐻',0,0,1],['👒',0,-.52,.52]],B:[['🐻',0,0,1],['🧢',0,-.5,.42]],S:[['🐻',0,0,1],['🎀',.26,-.46,.32]],G:[['🐻',0,0,1],['👓',0,-.06,.42]]};
 function bbScene(pg,mode){bbScene.n=bbScene.n||0;
  const gid='bbs'+(++bbScene.n);let s='<svg class="scn '+(mode||'')+'" viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">'+(BBBG[pg[0]]||BBBG.field).replace(/bbsky/g,gid);
- const T=(g,x,y,z)=>'<text x="'+x.toFixed(0)+'" y="'+y.toFixed(0)+'" font-size="'+z.toFixed(0)+'" text-anchor="middle" dominant-baseline="central">'+g+'</text>';
+ const T=(g,x,y,z,f)=>'<text'+(f?' class="'+f+'"':'')+' x="'+x.toFixed(0)+'" y="'+y.toFixed(0)+'" font-size="'+z.toFixed(0)+'" text-anchor="middle" dominant-baseline="central">'+g+'</text>';
  pg[1].split(' ').forEach(tok=>{const m=tok.match(/^(.+?)(-?\d+),(-?\d+)(?:,(\d+))?$/);if(!m)return;const g=m[1],x=+m[2],y=+m[3],z=+(m[4]||50);
-  if(BBCH[g])BBCH[g].forEach(([e,dx,dy,k])=>{s+=T(e,x+dx*z,y+dy*z,z*k);});else s+=T(g,x,y,z);});
+  if(BBCH[g])BBCH[g].forEach(([e,dx,dy,k,f])=>{s+=T(e,x+dx*z,y+dy*z,z*k,f);});else s+=T(g,x,y,z);});
  return s+'</svg>';
 }
 
@@ -1576,20 +1598,21 @@ let bbOpen=null;
 function renderBB(){
  const k=K(),box=$('#t-bb');if(!k||!box)return;
  if(bbOpen===null){
-  box.innerHTML='<div class="bbintro">📚 <b>12 cuốn truyện Gấu</b> · I Can Read! Phonics<small>Bé đọc sách giấy cùng bố mẹ, rồi vào đây chơi 6 trò của cuốn đó: đọc truyện tranh, trò chơi từ, lật thẻ, phân loại âm, điền vào truyện và đánh boss.</small></div><div class="shelf">'+
-  BBOOKS.map((b,i)=>{const r=bbRec(k,b.n),st=r.reduce((a,x)=>a+(x||0),0),dn=r.filter(x=>x).length;
-   return '<button class="btn bbk" data-i="'+i+'" style="--c:'+b.col+'"><div class="cv">'+bbScene(b.pages[0],'cover')+'<span class="no">'+b.n+'</span>'+(dn===6?'<span class="ok">✅</span>':'')+'</div><b>'+esc(b.t)+'</b><small>'+esc(b.snd)+'</small><div class="bbp"><i style="width:'+(dn/6*100)+'%"></i></div><small>⭐ '+st+'/18</small></button>';}).join('')+'</div>';
+  const cups=Object.values(bbCupOf(k)),cc=n=>cups.filter(x=>x===n).length;
+  box.innerHTML='<div class="bbcab">🏅 Tủ cúp của bé: <b>🏆 '+cc(3)+'</b><b>🥈 '+cc(2)+'</b><b>🥉 '+cc(1)+'</b><small>Đọc to cả truyện ở trò 🎤 để nhận cúp</small></div><div class="bbintro">📚 <b>12 cuốn truyện Gấu</b> · I Can Read! Phonics<small>Bé đọc sách giấy cùng bố mẹ, rồi vào đây chơi 7 trò của cuốn đó: đọc truyện tranh, trò chơi từ, lật thẻ, phân loại âm, điền vào truyện, đánh boss và 🎤 bé tự đọc truyện để nhận cúp.</small></div><div class="shelf">'+
+  BBOOKS.map((b,i)=>{const r=bbRec(k,b.n),st=r.reduce((a,x)=>a+(x||0),0),dn=r.filter(x=>x).length,cp=bbCupOf(k)[b.n];
+   return '<button class="btn bbk" data-i="'+i+'" style="--c:'+b.col+'"><div class="cv">'+bbScene(b.pages[0],'cover')+'<span class="no">'+b.n+'</span>'+(dn===7?'<span class="ok">✅</span>':'')+(cp?'<span class="cup">'+BBCUP[cp][0]+'</span>':'')+'</div><b>'+esc(b.t)+'</b><small>'+esc(b.snd)+'</small><div class="bbp"><i style="width:'+(dn/7*100)+'%"></i></div><small>⭐ '+st+'/21</small></button>';}).join('')+'</div>';
   box.querySelectorAll('.bbk').forEach(x=>x.onclick=()=>{bbOpen=+x.dataset.i;renderBB();window.scrollTo(0,0);});
   return;
  }
  const b=BBOOKS[bbOpen],r=bbRec(k,b.n);
  box.innerHTML='<button class="btn bbback" id="bbBack">⬅️ Giá sách</button>'+
-  '<div class="bbhd" style="--c:'+b.col+'">'+bbScene(b.pages[0],'cover')+'<div><div class="bn">Cuốn '+b.n+' · '+esc(b.snd)+'</div><h2>'+esc(b.t)+'</h2><div class="bv">'+esc(b.vi)+'</div></div></div>'+
+  '<div class="bbhd" style="--c:'+b.col+'">'+bbScene(b.pages[0],'cover')+'<div><div class="bn">Cuốn '+b.n+' · '+esc(b.snd)+(b.real?'<span class="realtag">✓ theo sách</span>':'')+'</div><h2>'+esc(b.t)+'</h2><div class="bv">'+esc(b.vi)+'</div></div></div>'+
   '<div class="note bbsum">📝 '+esc(b.sum)+'</div>'+
   '<div class="wchips">'+b.u.words.map(o=>'<button class="btn wch" data-w="'+esc(o.w)+'">'+o.e+' '+bbHL(o)+'</button>').join('')+'</div>'+
-  '<div class="trail">'+BBST.map((s,j)=>{const open=unlockAll||j===0||r[j-1];
-   return '<button class="btn stg'+(open?'':' lock')+(open&&!r[j]?' cur':'')+'" data-j="'+j+'"><span class="si">'+(open?s[0]:'🔒')+'</span><span class="sn">'+(j+1)+'. '+s[1]+'</span><span class="ss">'+(r[j]?'⭐'.repeat(r[j]):'')+'</span></button>';}).join('')+'</div>'+
-  '<div class="note">Chữ màu đỏ là âm chính của cuốn. Qua mỗi trò (từ 1⭐) sẽ mở trò tiếp theo.</div>';
+  '<div class="trail">'+BBST.map((s,j)=>{const open=unlockAll||j===0||(j===6?r[0]:r[j-1]);
+   return '<button class="btn stg'+(open?'':' lock')+(open&&!r[j]?' cur':'')+'" data-j="'+j+'"><span class="si">'+(open?s[0]:'🔒')+'</span><span class="sn">'+(j+1)+'. '+s[1]+'</span><span class="ss">'+(j===6&&bbCupOf(k)[b.n]?BBCUP[bbCupOf(k)[b.n]][0]+' ':'')+(r[j]?'⭐'.repeat(r[j]):'')+'</span></button>';}).join('')+'</div>'+
+  '<div class="note">Chữ màu đỏ là âm chính của cuốn. Qua mỗi trò (từ 1⭐) sẽ mở trò tiếp theo. Trò 🎤 mở ngay sau khi đọc truyện tranh.</div>';
  $('#bbBack').onclick=()=>{bbOpen=null;renderBB();};
  box.querySelectorAll('.wch').forEach(x=>x.onclick=()=>say(x.dataset.w));
  box.querySelectorAll('.stg').forEach(x=>x.onclick=()=>{if(x.classList.contains('lock'))return toast('Qua trò trước để mở nhé! 🔒');startLevel(bbLv(bbOpen,+x.dataset.j));});
@@ -1605,8 +1628,8 @@ function bbRead(i){
  if(i===0){
   S.innerHTML='<div class="stv" style="--c:'+b.col+'"><div class="page">📚 Cuốn '+b.n+' · '+esc(b.t)+'</div><h2 style="margin:4px 0">🔤 Từ mới trong truyện</h2><div class="vocab">'+
    b.u.words.map(o=>'<button class="btn vc" data-w="'+esc(o.w)+'"><span>'+o.e+'</span><b>'+bbHL(o)+'</b><small>'+esc(o.vi)+'</small></button>').join('')+
-   '</div><div class="hint" style="margin-top:8px">Bấm vào từng thẻ để nghe 🔊</div>'+dots+nav+'</div>';
-  S.querySelectorAll('.vc').forEach(x=>x.onclick=()=>{say(x.dataset.w);x.classList.remove('pop');void x.offsetWidth;x.classList.add('pop');});
+   '</div>'+(b.sight?'<div class="swl"><b>👀 Sight words:</b> '+b.sight.split(',').map(w=>'<button class="btn swc" data-w="'+esc(w)+'">'+esc(w)+'</button>').join('')+'</div>':'')+(b.fun?'<div class="swl"><b>🐻 Từ nhà Gấu:</b> '+b.fun.split(',').map(w=>'<button class="btn swc" data-w="'+esc(w)+'">'+esc(w)+'</button>').join('')+'</div>':'')+'<div class="hint" style="margin-top:8px">Bấm vào từng thẻ để nghe 🔊</div>'+dots+nav+'</div>';
+  S.querySelectorAll('.swc').forEach(x=>x.onclick=()=>say(x.dataset.w));S.querySelectorAll('.vc').forEach(x=>x.onclick=()=>{say(x.dataset.w);x.classList.remove('pop');void x.offsetWidth;x.classList.add('pop');});
  }else{
   const pg=b.pages[i-1],keys=new Set(b.u.words.map(o=>o.w.toLowerCase()));
   const isKey=w=>{w=w.toLowerCase();return keys.has(w)||keys.has(w.replace(/s$/,''))||keys.has(w.replace(/es$/,''));};
@@ -1653,6 +1676,7 @@ function bbStart(lv){
  setTitle(BBST[lv.st][0]+' '+BBST[lv.st][1],'📚 Cuốn '+b.n+' · '+esc(b.t));
  $('#vidBtn').classList.add('hidden');$('#boss').classList.add('hidden');
  if(lv.game==='read')return bbRead(0);
+ if(lv.game==='aloud'){L.al=[];return bbAloud(0);}
  if(lv.game==='memory')return startMemory();
  let q=[];const pidx=()=>shuffle(b.pages.map((p,i)=>i));
  if(lv.game==='listen'){q=shuffle(pool).slice(0,8).map((o,i)=>({...o,g:mixType(o,'listen',i)}));q=bbOld(lv,q,2);}
@@ -1686,15 +1710,70 @@ function bbRender(q,game,P,O){
    O.appendChild(c);});
  }
 }
+/* ---- 🎤 bé tự đọc to cả truyện, máy chấm sao, cuối truyện trao cúp ---- */
+const bbToks=t=>t.toLowerCase().replace(/[^a-z0-9' ]/g,' ').split(/\s+/).map(x=>x.replace(/^'+|'+$/g,'')).filter(Boolean).map(x=>NUMW[x]||x);
+function bbHeard(sent,alts){
+ const want=bbToks(sent),got=new Set(alts.flatMap(bbToks));
+ const hit=want.map(w=>got.has(w)||[...got].some(x=>(w.length>=3&&lev(x,w)<=1)||(w.replace(/'s$/,'')===x.replace(/'s$/,''))));
+ return {hit,ratio:hit.filter(Boolean).length/Math.max(1,want.length)};
+}
+const bbStarOf=r=>r>=.85?3:r>=.6?2:r>=.3?1:0;
+function bbAloud(i){
+ const b=BBOOKS[L.b],N=b.pages.length,S=$('#story');show('story');activity();
+ if(i>=N)return bbAloudEnd();
+ const pg=b.pages[i],words=pg[2].split(' '),best=L.al[i]||0,useMic=SR&&!micBlocked;
+ const dots='<div class="sdots">'+b.pages.map((_,j)=>'<i class="'+(j===i?'on':'')+'">'+(L.al[j]?'':'')+'</i>').join('')+'</div>';
+ S.innerHTML='<div class="stv" style="--c:'+b.col+'"><div class="page">🎤 Bé đọc truyện · '+esc(b.t)+' · trang '+(i+1)+'/'+N+'</div>'+bbScene(pg,'big')+
+  '<div class="stxt" id="alTxt">'+words.map((t,j)=>'<span class="tw" id="aw'+j+'">'+esc(t)+'</span>').join(' ')+'</div>'+
+  '<div class="alst" id="alSt">'+(best?'⭐'.repeat(best)+'☆'.repeat(3-best):'☆☆☆')+'</div>'+
+  '<div class="almsg" id="alMsg">'+(useMic?'Bé bấm 🎤 rồi đọc to câu trên nhé!':'Bé đọc to câu trên, bố mẹ nghe và chấm sao nhé!')+'</div>'+
+  '<div class="saybtns"><button class="btn sb2" id="alHear" style="background:#339AF0">🔊 Nghe mẫu</button>'+(useMic?'<button class="btn mic almic" id="alMic">🎤 Bé đọc</button>':'')+'</div>'+
+  '<div class="alpar"><span>👨‍👩‍👧 Bố mẹ chấm:</span><button class="btn" data-s="1">⭐</button><button class="btn" data-s="2">⭐⭐</button><button class="btn" data-s="3">⭐⭐⭐</button></div>'+
+  dots+'<div class="snav">'+(i>0?'<button class="btn sb" id="sPrev" style="background:#868e96">◀️</button>':'')+
+  '<button class="btn sb" id="sNext" style="background:'+(i===N-1?'linear-gradient(135deg,#FF6B6B,#FF9F43)':'#2FBF71')+'">'+(i===N-1?'🏆 Xem cúp':'Trang sau ▶️')+'</button></div></div>';
+ const setStars=(n,msg)=>{const prev=L.al[i]||0;if(n>prev){addPts((n-prev)*5);L.al[i]=n;}
+  $('#alSt').textContent='⭐'.repeat(L.al[i]||0)+'☆'.repeat(3-(L.al[i]||0));$('#alSt').classList.remove('pop');void $('#alSt').offsetWidth;$('#alSt').classList.add('pop');
+  $('#alMsg').textContent=msg;
+  if(n>=1){ding();const r=$('#alSt').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,n*5);}else buzz();
+  if(n===3)setTimeout(()=>say(pick(PRAISE)),300);};
+ $('#alHear').onclick=()=>say(pg[2],0.75);S.querySelector('.scn').onclick=()=>say(pg[2]);
+ S.querySelectorAll('.alpar .btn').forEach(x=>x.onclick=()=>{const n=+x.dataset.s;words.forEach((_,j)=>$('#aw'+j).classList.toggle('ok',n===3));setStars(n,['','Cố lên, đọc lại lần nữa nhé! 💪','Khá lắm! 👍','Tuyệt vời! 🌟'][n]);});
+ if(useMic)$('#alMic').onclick=()=>{
+  const btn=$('#alMic');hush();try{if(rec)rec.abort();}catch(e){}
+  try{rec=new SR();}catch(e){micBlocked=true;btn.remove();$('#alMsg').textContent='Máy này chưa dùng được micro. Bố mẹ chấm giúp bé nhé 👍';return;}
+  rec.lang=(voice&&voice.lang)||'en-GB';rec.interimResults=false;rec.maxAlternatives=5;
+  btn.classList.add('on');btn.textContent='👂 Đang nghe...';
+  rec.onresult=e=>{const alts=[];for(const r of e.results)for(const a of r)alts.push(a.transcript);
+   const h=bbHeard(pg[2],alts),n=bbStarOf(h.ratio);let wi=0;
+   words.forEach((t,j)=>{const el=$('#aw'+j);if(!bbToks(t).length)return;el.classList.toggle('ok',!!h.hit[wi]);el.classList.toggle('miss',!h.hit[wi]);wi++;});
+   setStars(n,n===3?'Bé đọc rất hay! 🌟':n===2?'Khá lắm! Chữ màu đỏ đọc lại cho rõ nhé 👍':n===1?'Được 1 sao rồi! Nghe mẫu rồi thử lại nhé 💪':'Máy chưa nghe rõ, bé đọc to và chậm hơn nhé 🗣️');};
+  rec.onerror=e=>{if(['not-allowed','service-not-allowed','audio-capture'].includes(e.error)){micBlocked=true;btn.remove();$('#alMsg').textContent='Máy chưa cho dùng micro. Bố mẹ chấm giúp bé nhé 👍';}
+   else if(e.error==='no-speech')$('#alMsg').textContent='Chưa nghe thấy, bé đọc to hơn nhé! 🗣️';};
+  rec.onend=()=>{if(document.body.contains(btn)){btn.classList.remove('on');btn.textContent='🎤 Bé đọc';}};
+  try{rec.start();}catch(e){micBlocked=true;btn.remove();$('#alMsg').textContent='Máy chưa cho dùng micro. Bố mẹ chấm giúp bé nhé 👍';}
+ };
+ if($('#sPrev'))$('#sPrev').onclick=()=>bbAloud(i-1);
+ $('#sNext').onclick=()=>{try{if(rec)rec.abort();}catch(e){}bbAloud(i+1);};
+ window.scrollTo(0,0);setTimeout(()=>{if(!$('#story').classList.contains('hidden')&&!L.al[i])say(pg[2],0.8);},400);
+}
+function bbAloudEnd(){
+ const b=BBOOKS[L.b],N=b.pages.length,tot=b.pages.reduce((a,_,j)=>a+(L.al[j]||0),0),max=N*3,r=tot/max;
+ const c=r>=.85?3:r>=.6?2:r>=.3?1:0,k=K(),cups=bbCupOf(k);L.cup=c;
+ if(c>(cups[b.n]||0)){cups[b.n]=c;addPts(BBCUP[c][2]);}save();
+ finish(c,'Bé đọc được ⭐ '+tot+'/'+max+' sao · '+BBCUP[c][0]+' '+BBCUP[c][1]);
+}
+
 function bbDone(lv,s){
- const k=K(),b=BBOOKS[lv.b],r=bbRec(k,b.n),was=r.filter(x=>x).length===6;
+ const k=K(),b=BBOOKS[lv.b],r=bbRec(k,b.n),was=r.filter(x=>x).length===7;
  if(s>(r[lv.st]||0))r[lv.st]=s;save();hud();
  let m=lv.game==='boss'?'👾 Bé đã hạ Boss truyện "'+b.t+'"!':'';
- if(!was&&r.filter(x=>x).length===6)m+=(m?' ':'')+'📚 Bé đã hoàn thành cuốn '+b.n+' "'+b.t+'"! 🎉';
+ if(lv.game==='aloud'){const c=L.cup||0;m=BBCUP[c][0]+' '+(c?'Bé nhận '+BBCUP[c][1]+' cuốn "'+b.t+'"!':'Bé được '+BBCUP[0][1]+', đọc lại để nhận cúp nhé!');}
+ if(!was&&r.filter(x=>x).length===7)m+=(m?' ':'')+'📚 Bé đã hoàn thành cuốn '+b.n+' "'+b.t+'"! 🎉';
  return m;
 }
 function bbBtns(lv,pass,add){
  const b=BBOOKS[lv.b];
+ if(lv.st===0)add('🎤 Bé tự đọc lại','#7048E8',()=>startLevel(bbLv(lv.b,6)));
  if(pass&&lv.st<5)add('▶️ '+BBST[lv.st+1][0]+' '+BBST[lv.st+1][1],'#FF6B6B',()=>startLevel(bbLv(lv.b,lv.st+1)));
  if(pass&&lv.st===5&&lv.b<11)add('📚 Sang cuốn '+(b.n+1),'#FF6B6B',()=>bbGo(lv.b+1));
  add('🔁 Chơi lại','#2FBF71',()=>startLevel(bbLv(lv.b,lv.st)));
