@@ -300,6 +300,7 @@ h2{margin:14px 0 8px;font-size:18px}
 .swl{margin-top:10px;font-size:15px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
 .swc{background:#E7F5FF;color:#1864AB;font-size:17px;padding:3px 10px;box-shadow:0 3px 0 #a5d8ff}
 .realtag{display:inline-block;background:#2FBF71;color:#fff;border-radius:99px;padding:0 8px;font-size:12px;margin-left:4px}
+.rdbox{margin:10px 0 4px;padding:8px;border-radius:16px;background:#FFF0F6}.rdst{font-size:30px;min-height:0}
 </style>
 </head>
 <body>
@@ -1637,10 +1638,12 @@ function bbRead(i){
   S.innerHTML='<div class="stv" style="--c:'+b.col+'"><div class="page">📚 '+esc(b.t)+' · trang '+i+'/'+N+'</div>'+bbScene(pg,'big')+
    '<div class="stxt">'+txt+'</div><div class="svi hidden" id="svi">🇻🇳 '+esc(pg[3])+'</div>'+
    '<div class="saybtns"><button class="btn sb2" id="sRead" style="background:#339AF0">🔊 Đọc</button><button class="btn sb2" id="sSlow" style="background:#7048E8">🐢 Chậm</button><button class="btn sb2" id="sVi" style="background:#F08C00">🇻🇳 Nghĩa</button></div>'+
+   '<div class="rdbox"><button class="btn almic" id="sMe">🎤 Bé đọc lại câu</button><div class="alst rdst" id="rdSt"></div><div class="almsg" id="rdMsg"></div>'+(SR&&!micBlocked?'':'<div class="alpar"><span>👨‍👩‍👧 Bố mẹ chấm:</span><button class="btn" data-s="1">⭐</button><button class="btn" data-s="2">⭐⭐</button><button class="btn" data-s="3">⭐⭐⭐</button></div>')+'</div>'+
    '<div class="hint">Bấm vào từng chữ để nghe từ đó</div>'+dots+nav+'</div>';
   S.querySelectorAll('.tw').forEach(x=>x.onclick=()=>{if(x.dataset.w)say(x.dataset.w,0.7);x.classList.remove('pop');void x.offsetWidth;x.classList.add('pop');});
   $('#sRead').onclick=()=>say(pg[2]);$('#sSlow').onclick=()=>say(pg[2],0.5);S.querySelector('.scn').onclick=()=>say(pg[2]);
   $('#sVi').onclick=()=>$('#svi').classList.toggle('hidden');
+  bbReadAloud(pg[2],S);
   setTimeout(()=>{if(!$('#story').classList.contains('hidden'))say(pg[2]);},400);
  }
  if($('#sPrev'))$('#sPrev').onclick=()=>bbRead(i-1);
@@ -1709,6 +1712,29 @@ function bbRender(q,game,P,O){
     else{noteWrong();firstTry=false;c.classList.remove('wrong');void c.offsetWidth;c.classList.add('wrong');setTimeout(()=>c.classList.remove('wrong'),700);buzz();if(L.game==='boss')bossFx(false);toast('Chưa đúng thứ tự, thử tranh khác nhé!');}};
    O.appendChild(c);});
  }
+}
+
+/* ---- 🎤 bé đọc lại câu ngay trong màn đọc truyện ---- */
+function bbReadAloud(sent,S){
+ const spans=[...S.querySelectorAll('.stxt .tw')],btn=$('#sMe');
+ const show=(n,msg)=>{$('#rdSt').textContent='⭐'.repeat(n)+'☆'.repeat(3-n);$('#rdMsg').textContent=msg;
+  if(n>=1){ding();addPts(n);const r=$('#rdSt').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,n*4);if(n===3)setTimeout(()=>say(pick(PRAISE)),300);}else buzz();};
+ S.querySelectorAll('.rdbox .alpar .btn').forEach(x=>x.onclick=()=>{const n=+x.dataset.s;spans.forEach(e=>e.classList.toggle('ok',n===3));show(n,['','Cố lên, đọc lại nhé! 💪','Khá lắm! 👍','Tuyệt vời! 🌟'][n]);});
+ btn.onclick=()=>{
+  if(!SR||micBlocked){$('#rdMsg').textContent='Bé đọc to câu trên, bố mẹ nghe rồi chấm sao nhé 👍';say(sent,0.8);return;}
+  hush();try{if(rec)rec.abort();}catch(e){}
+  try{rec=new SR();}catch(e){micBlocked=true;$('#rdMsg').textContent='Máy này chưa dùng được micro. Bé đọc to, bố mẹ chấm giúp nhé 👍';return;}
+  rec.lang=(voice&&voice.lang)||'en-GB';rec.interimResults=false;rec.maxAlternatives=5;
+  btn.classList.add('on');btn.textContent='👂 Đang nghe bé đọc...';$('#rdMsg').textContent='Bé đọc to cả câu nhé!';
+  rec.onresult=e=>{const alts=[];for(const r of e.results)for(const a of r)alts.push(a.transcript);
+   const h=bbHeard(sent,alts),n=bbStarOf(h.ratio);let wi=0;
+   spans.forEach(el=>{if(!bbToks(el.textContent).length)return;el.classList.toggle('ok',!!h.hit[wi]);el.classList.toggle('miss',!h.hit[wi]);wi++;});
+   show(n,n===3?'Bé đọc rất hay! 🌟':n===2?'Khá lắm! Chữ màu đỏ đọc lại cho rõ nhé 👍':n===1?'Được 1 sao! Bấm 🔊 nghe mẫu rồi đọc lại nhé 💪':'Máy chưa nghe rõ, bé đọc to và chậm hơn nhé 🗣️');};
+  rec.onerror=e=>{if(['not-allowed','service-not-allowed','audio-capture'].includes(e.error)){micBlocked=true;$('#rdMsg').textContent='Máy chưa cho dùng micro. Bé đọc to, bố mẹ chấm giúp nhé 👍';}
+   else if(e.error==='no-speech')$('#rdMsg').textContent='Chưa nghe thấy, bé đọc to hơn nhé! 🗣️';};
+  rec.onend=()=>{if(document.body.contains(btn)){btn.classList.remove('on');btn.textContent='🎤 Bé đọc lại câu';}};
+  try{rec.start();}catch(e){micBlocked=true;$('#rdMsg').textContent='Máy chưa cho dùng micro. Bé đọc to, bố mẹ chấm giúp nhé 👍';}
+ };
 }
 /* ---- 🎤 bé tự đọc to cả truyện, máy chấm sao, cuối truyện trao cúp ---- */
 const bbToks=t=>t.toLowerCase().replace(/[^a-z0-9' ]/g,' ').split(/\s+/).map(x=>x.replace(/^'+|'+$/g,'')).filter(Boolean).map(x=>NUMW[x]||x);
